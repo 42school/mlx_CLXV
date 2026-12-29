@@ -198,6 +198,22 @@ static void	mlx__wayland_kbd_leave(void *data, struct wl_keyboard *kbd,
   wl->keyboard_focus = NULL;
 }
 
+static xkb_keysym_t	mlx__wayland_keysym(struct xkb_state *state,
+					    xkb_keycode_t keycode)
+{
+  const xkb_level_index_t	unshifted = 0;
+  const xkb_keysym_t			*syms;
+  xkb_layout_index_t			layout;
+
+  layout = xkb_state_key_get_layout(state, keycode);
+  if (layout == XKB_LAYOUT_INVALID)
+    return (XKB_KEY_NoSymbol);
+  if (xkb_keymap_key_get_syms_by_level(xkb_state_get_keymap(state), keycode,
+				       layout, unshifted, &syms) != 1)
+    return (XKB_KEY_NoSymbol);
+  return (syms[0]);
+}
+
 static void	mlx__wayland_kbd_key(void *data, struct wl_keyboard *kbd,
 				     uint32_t serial, uint32_t time,
 				     uint32_t key, uint32_t state)
@@ -210,7 +226,7 @@ static void	mlx__wayland_kbd_key(void *data, struct wl_keyboard *kbd,
   if (wl->xkb_state == NULL || wl->keyboard_focus == NULL)
     return ;
   /* evdev keycode -> xkb keycode offset, xkb keysym values match X11 keysyms */
-  sym = xkb_state_key_get_one_sym(wl->xkb_state, key + 8);
+  sym = mlx__wayland_keysym(wl->xkb_state, key + 8);
   xkb_state_update_key(wl->xkb_state, key + 8,
 		       state == WL_KEYBOARD_KEY_STATE_PRESSED ?
 		       XKB_KEY_DOWN : XKB_KEY_UP);
