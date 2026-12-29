@@ -125,12 +125,13 @@ void	mlx__appkit_on_scroll(mlx__appkit_win_t *win, NSEvent *event)
 
 void	mlx__appkit_on_key(mlx__appkit_win_t *win, NSEvent *event, uint8_t type)
 {
-  NSString	*chars;
-  unichar	c;
+  const NSEventModifierFlags	no_modifiers = 0;
+  NSString			*chars;
+  unichar			c;
 
   if (type == MLX_AK_EVENT_KEY_PRESS && event.isARepeat && !win->ak->key_autorepeat)
     return ;
-  chars = event.charactersIgnoringModifiers;
+  chars = [event charactersByApplyingModifiers:no_modifiers];
   c = chars.length > 0 ? [chars characterAtIndex:0] : 0;
   mlx__appkit_queue_push(win->ak, win, type,
 			  mlx__appkit_keysym(event.keyCode, (unsigned int)c), 0, 0);
