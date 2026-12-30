@@ -1,6 +1,7 @@
 
 #include	<stdlib.h>
 #include	<stdio.h>
+#include	<strings.h>
 
 #include	"mlx_internal.h"
 
@@ -43,6 +44,7 @@ void *mlx__xcb_init(mlx_backend_hooks_param_t *param)
 
   if ( (mxcb = malloc(sizeof(*mxcb))) == NULL )
     return (NULL);
+  bzero(mxcb, sizeof(*mxcb));
   
   /* Open the connection to the X server.
      Use the DISPLAY environment variable
