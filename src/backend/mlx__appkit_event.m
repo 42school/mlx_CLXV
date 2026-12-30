@@ -20,6 +20,7 @@ static const struct
   {0x30, 0xFF09},   /* Tab */
   {0x33, 0xFF08},   /* Delete (backspace) */
   {0x35, 0xFF1B},   /* Escape */
+  {0x36, 0xFFEC},   /* RightCommand -> Super_R */
   {0x37, 0xFFEB},   /* Command -> Super_L */
   {0x38, 0xFFE1},   /* Shift -> Shift_L */
   {0x39, 0xFFE5},   /* CapsLock */
